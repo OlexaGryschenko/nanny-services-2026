@@ -141,9 +141,19 @@
   overflow-wrap: anywhere;
 }
 
-.badgeValue {
+.badgeValue {  
   color: #11101c;
 }
+
+.ageValue {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 2px;
+  color: #11101c;
+}
+
+
+
 
 .capitalize {
   text-transform: capitalize;

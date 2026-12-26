@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import css from './NannyCard.module.css';
+import { useState } from "react";
+import css from "./NannyCard.module.css";
 
 const calculateAge = (birthday) => {
   if (!birthday) return null;
@@ -28,8 +28,8 @@ export const NannyCard = ({
 
   const age = calculateAge(nanny.birthday);
   const charactersText = Array.isArray(nanny.characters)
-    ? nanny.characters.join(', ')
-    : '';
+    ? nanny.characters.join(", ")
+    : "";
 
   return (
     <article className={css.card}>
@@ -64,7 +64,7 @@ export const NannyCard = ({
               </li>
               <li className={css.metaItem}>
                 <span>
-                  Price / 1 hour:{' '}
+                  Price / 1 hour:{" "}
                   <span className={css.price}>{nanny.price_per_hour}$</span>
                 </span>
               </li>
@@ -73,15 +73,15 @@ export const NannyCard = ({
             <button
               type="button"
               className={`${css.favoriteBtn} ${
-                isFavorite ? css.favoriteActive : ''
+                isFavorite ? css.favoriteActive : ""
               }`}
               onClick={() => onToggleFavorite(nanny.id)}
               aria-label={
-                isFavorite ? 'Remove from favorites' : 'Add to favorites'
+                isFavorite ? "Remove from favorites" : "Add to favorites"
               }
               aria-pressed={isFavorite}
             >
-              {isFavorite ? '♥' : '♡'}
+              {isFavorite ? "♥" : "♡"}
             </button>
           </div>
         </div>
@@ -89,25 +89,24 @@ export const NannyCard = ({
         <ul className={css.badges}>
           {age !== null && (
             <li className={css.badge}>
-              Age: <span className={css.badgeValue}>{age}</span>
+              Age: <span className={css.ageValue}>{age}</span>
             </li>
           )}
           <li className={css.badge}>
-            Experience:{' '}
+            Experience:{" "}
             <span className={css.badgeValue}>{nanny.experience}</span>
           </li>
           <li className={css.badge}>
             Kids Age: <span className={css.badgeValue}>{nanny.kids_age}</span>
           </li>
           <li className={css.badge}>
-            Characters:{' '}
+            Characters:{" "}
             <span className={`${css.badgeValue} ${css.capitalize}`}>
               {charactersText}
             </span>
           </li>
           <li className={css.badge}>
-            Education:{' '}
-            <span className={css.badgeValue}>{nanny.education}</span>
+            Education: <span className={css.badgeValue}>{nanny.education}</span>
           </li>
         </ul>
 
@@ -126,7 +125,10 @@ export const NannyCard = ({
             {Array.isArray(nanny.reviews) && nanny.reviews.length > 0 && (
               <ul className={css.reviewsList}>
                 {nanny.reviews.map((review, index) => (
-                  <li key={`${review.reviewer}-${index}`} className={css.review}>
+                  <li
+                    key={`${review.reviewer}-${index}`}
+                    className={css.review}
+                  >
                     <div className={css.reviewHeader}>
                       <div className={css.reviewAvatar} aria-hidden="true">
                         {review.reviewer?.charAt(0).toUpperCase()}
@@ -136,7 +138,7 @@ export const NannyCard = ({
                         <p className={css.reviewRating}>
                           <span className={css.star} aria-hidden="true">
                             ★
-                          </span>{' '}
+                          </span>{" "}
                           {review.rating.toFixed(1)}
                         </p>
                       </div>
