@@ -63,7 +63,10 @@ export const NanniesPage = () => {
 
   const handleToggleFavorite = (nannyId) => {
     if (!user) {
-      toast.error('Please log in to save nannies to your favorites.');
+      toast.error('Please log in to save nannies to your favorites.', 
+        {
+        id: 'auth-favorite-error',
+      });
       return;
     }
     toggleFavorite(nannyId);
