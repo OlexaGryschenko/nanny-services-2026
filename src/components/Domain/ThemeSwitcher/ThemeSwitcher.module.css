@@ -1,0 +1,31 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 251, 251, 0.6);
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.dotActive {
+  border-color: #fbfbfb;
+  transform: scale(1.15);
+}
+
+.red {
+  background-color: #f03f3b;
+}
+
+.blue {
+  background-color: #0957c3;
+}
+
+.green {
+  background-color: #103931;
+}

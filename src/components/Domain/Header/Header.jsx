@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useAuth } from "@/hooks/useAuth";
 import css from "./Header.module.css";
 import { FiUser } from "react-icons/fi";
+import { ThemeSwitcher } from '@/components/Domain/ThemeSwitcher/ThemeSwitcher';
 
 export const Header = ({ onOpenAuth }) => {
   const { user, logout } = useAuth();
@@ -94,6 +95,7 @@ export const Header = ({ onOpenAuth }) => {
               </NavLink>
             )}
           </nav>
+          <ThemeSwitcher />
 
           <div className={css.actions}>
             {user ? (
@@ -178,6 +180,7 @@ export const Header = ({ onOpenAuth }) => {
               </NavLink>
             )}
           </nav>
+          <ThemeSwitcher />
 
           <div className={css.mobileActions}>
             {user ? (
