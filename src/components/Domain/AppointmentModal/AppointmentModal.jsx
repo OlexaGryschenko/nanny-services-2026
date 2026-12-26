@@ -6,6 +6,8 @@ import { Modal } from '@/components/Core/Modal/Modal';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { appointmentSchema } from '@/schemas/appointmentSchema';
 import css from './AppointmentModal.module.css';
+import { FiClock } from 'react-icons/fi';
+import { useWatch } from 'react-hook-form';
 
 const TIME_SLOTS = [
   '09:00',
@@ -36,19 +38,21 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
   const [isTimeOpen, setIsTimeOpen] = useState(false);
   const timeRef = useRef(null);
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    watch,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: yupResolver(appointmentSchema),
-    defaultValues: DEFAULT_VALUES,
-  });
+ const {
+  register,
+  handleSubmit,
+  control,
+  setValue,
+  formState: { errors },
+} = useForm({
+  resolver: yupResolver(appointmentSchema),
+  defaultValues: DEFAULT_VALUES,
+});
 
-  const selectedTime = watch('time');
+  const selectedTime = useWatch({
+  control,
+  name: 'time',
+});
 
   useClickOutside(timeRef, () => setIsTimeOpen(false), isTimeOpen);
 
@@ -149,7 +153,9 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
               aria-expanded={isTimeOpen}
             >
               <span>{selectedTime || '00:00'}</span>
-              <span aria-hidden="true">🕒</span>
+              <span aria-hidden="true">
+                <FiClock className={css.clockIcon} size={20} aria-hidden="true" />
+                </span>
             </button>
 
             {isTimeOpen && (

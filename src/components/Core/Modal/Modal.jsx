@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import css from './Modal.module.css';
+import { FiX } from 'react-icons/fi';
 
 export const Modal = ({ isOpen, onClose, children, ariaLabel = 'Modal window' }) => {
   useEscapeKey(onClose, isOpen);
@@ -39,7 +40,7 @@ export const Modal = ({ isOpen, onClose, children, ariaLabel = 'Modal window' })
           onClick={onClose}
           aria-label="Close modal"
         >
-          &times;
+          <FiX size={32} aria-hidden="true" />
         </button>
         {children}
       </div>
