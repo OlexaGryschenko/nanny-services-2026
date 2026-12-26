@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import toast from 'react-hot-toast';
@@ -43,7 +43,8 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
   handleSubmit,
   control,
   setValue,
-  formState: { errors },
+  reset,
+  formState: { errors, isSubmitting },
 } = useForm({
   resolver: yupResolver(appointmentSchema),
   defaultValues: DEFAULT_VALUES,
@@ -56,12 +57,11 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
 
   useClickOutside(timeRef, () => setIsTimeOpen(false), isTimeOpen);
 
-  useEffect(() => {
-    if (isOpen) {
-      reset(DEFAULT_VALUES);
-      setIsTimeOpen(false);
-    }
-  }, [isOpen, nanny?.id, reset]);
+  const handleClose = () => {
+  setIsTimeOpen(false);
+  reset(DEFAULT_VALUES);
+  onClose();
+};
 
   if (!nanny) return null;
 
@@ -73,14 +73,13 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
   const onSubmit = (data) => {
     console.info('Appointment payload:', { nannyId: nanny.id, ...data });
     toast.success(`Appointment request sent to ${nanny.name}!`);
-    reset(DEFAULT_VALUES);
-    onClose();
+    handleClose();
   };
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={handleClose}
       ariaLabel={`Make an appointment with ${nanny.name}`}
     >
       <h2 className={css.title}>Make an appointment with a babysitter</h2>
