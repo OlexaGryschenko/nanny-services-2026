@@ -1,0 +1,28 @@
+:root {
+  --font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-bg-page: #f3f3f3;
+  --color-surface: #fbfbfb;
+  --color-white: #ffffff;
+  --color-text: #11101c;
+  --color-text-muted: rgba(17, 16, 28, 0.5);
+  --color-text-label: #8a8a89;
+  --color-border: rgba(17, 16, 28, 0.1);
+  --color-success: #38cd3e;
+  --color-warning: #ffc531;
+  --color-error: #ef4444;
+
+  /* Тема за замовчуванням: red */
+  --accent-color: #f03f3b;
+  --accent-soft: rgba(240, 63, 59, 0.2);
+}
+
+[data-theme='blue'] {
+  --accent-color: #0957c3;
+  --accent-soft: rgba(9, 87, 195, 0.2);
+}
+
+[data-theme='green'] {
+  --accent-color: #103931;
+  --accent-soft: rgba(16, 57, 49, 0.2);
+}
