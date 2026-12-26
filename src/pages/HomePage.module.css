@@ -1,6 +1,7 @@
 .page {
+  min-width: 320px;
   min-height: 100vh;
-  padding: 16px;
+  padding: clamp(12px, 2.2vw, 32px);
   background-color: #fbfbfb;
 }
 
@@ -10,9 +11,9 @@
   flex-direction: column;
   width: 100%;
   max-width: 1376px;
-  min-height: 736px;
+  min-height: clamp(560px, 51vw, 736px);
   margin: 0 auto;
-  border-radius: 30px;
+  border-radius: clamp(20px, 2.1vw, 30px);
   background-color: var(--accent-color, #f03f3b);
   overflow: hidden;
 }
@@ -22,13 +23,13 @@
   flex-direction: column;
   justify-content: center;
   flex: 1;
-  padding: 120px 24px 48px;
+  padding: clamp(100px, 10vw, 140px) clamp(20px, 4.4vw, 64px) clamp(32px, 4.4vw, 64px) clamp(20px, 6.6vw, 96px);
 }
 
 .title {
   max-width: 517px;
-  margin: 0 0 28px;
-  font-size: 44px;
+  margin-bottom: clamp(16px, 2vw, 28px);
+  font-size: clamp(36px, 4.9vw, 70px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -36,8 +37,8 @@
 }
 
 .subtitle {
-  margin: 0 0 48px;
-  font-size: 20px;
+  margin-bottom: clamp(32px, 4.4vw, 64px);
+  font-size: clamp(18px, 1.9vw, 28px);
   font-weight: 400;
   line-height: 1.07;
   letter-spacing: -0.02em;
@@ -50,11 +51,11 @@
   justify-content: center;
   gap: 18px;
   align-self: flex-start;
-  padding: 18px 50px;
+  padding: clamp(14px, 1.25vw, 18px) clamp(32px, 3.5vw, 50px);
   border: 1px solid rgba(251, 251, 251, 0.4);
   border-radius: 30px;
   color: #fbfbfb;
-  font-size: 20px;
+  font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -91,12 +92,12 @@
 
 .statCard {
   position: absolute;
-  right: 24px;
-  bottom: 24px;
+  right: clamp(16px, 3.5vw, 50px);
+  bottom: clamp(16px, 3.5vw, 50px);
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px;
+  padding: clamp(16px, 2.2vw, 32px);
   border-radius: 20px;
   background-color: #fbfbfb;
 }
@@ -133,36 +134,16 @@
 }
 
 @media (min-width: 768px) {
-  .page {
-    padding: 32px;
-  }
-
   .heroCard {
     flex-direction: row;
   }
 
   .content {
     width: 50%;
-    padding: 120px 64px 64px 96px;
-  }
-
-  .title {
-    font-size: 70px;
-  }
-
-  .subtitle {
-    margin-bottom: 64px;
-    font-size: 28px;
   }
 
   .media {
     width: 50%;
     min-height: auto;
-  }
-
-  .statCard {
-    right: 50px;
-    bottom: 50px;
-    padding: 32px;
   }
 }
