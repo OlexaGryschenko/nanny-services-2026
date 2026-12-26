@@ -1,23 +1,8 @@
 import { useState } from "react";
 import css from "./NannyCard.module.css";
 import { FiMapPin, FiStar, FiHeart } from "react-icons/fi";
+import { calculateAge } from '@/utils/calculateAge';
 
-const calculateAge = (birthday) => {
-  if (!birthday) return null;
-  const birthDate = new Date(birthday);
-  const today = new Date();
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const monthDiff = today.getMonth() - birthDate.getMonth();
-
-  if (
-    monthDiff < 0 ||
-    (monthDiff === 0 && today.getDate() < birthDate.getDate())
-  ) {
-    age -= 1;
-  }
-
-  return age;
-};
 
 export const NannyCard = ({
   nanny,

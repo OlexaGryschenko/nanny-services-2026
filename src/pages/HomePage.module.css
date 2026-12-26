@@ -82,12 +82,16 @@
 .media {
   position: relative;
   min-height: 320px;
-  background: linear-gradient(
-      rgba(18, 20, 23, 0.6),
-      rgba(18, 20, 23, 0.6)
-    ),
-    url('@/assets/hero.jpg') center / cover no-repeat #2a2421;
-  
+  background-color: #2a2421;
+  background-image:
+    linear-gradient(rgba(18, 20, 23, 0.6), rgba(18, 20, 23, 0.6)),
+    image-set(
+      url('@/assets/hero.webp') 1x,
+      url('@/assets/hero@2x.webp') 2x
+    );
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .statCard {
