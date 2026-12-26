@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
   
-  <symbol id="icon-ukraine" viewBox="0 0 28 28">
-    <path d="M14 28C21.732 28 28 21.732 28 14C28 6.26801 21.732 0 14 0C6.26801 0 0 6.26801 0 14C0 21.732 6.26801 28 14 28Z" fill="#FFDA44" />
-    <path d="M0 14C0 6.26806 6.26806 0 14 0C21.7319 0 28 6.26806 28 14" fill="#338AF3" />
-  </symbol>
-
   <symbol id="icon-log-in" viewBox="0 0 20 20" fill="none">
     <path d="M12.5 2.5H15.8333C16.2754 2.5 16.6993 2.67559 17.0118 2.98816C17.3244 3.30072 17.5 3.72464 17.5 4.16667V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H12.5M8.33333 14.1667L12.5 10M12.5 10L8.33333 5.83333M12.5 10H2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
@@ -13,12 +8,7 @@
     <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
 
-  <symbol id="icon-book" viewBox="0 0 16 16" fill="none">
-    <path d="M1.33334 2H5.33334C6.04059 2 6.71886 2.28095 7.21896 2.78105C7.71906 3.28115 8.00001 3.95942 8.00001 4.66667V14C8.00001 13.4696 7.7893 12.9609 7.41422 12.5858C7.03915 12.2107 6.53044 12 6.00001 12H1.33334V2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M14.6667 2H10.6667C9.95942 2 9.28115 2.28095 8.78105 2.78105C8.28095 3.28115 8 3.95942 8 4.66667V14C8 13.4696 8.21071 12.9609 8.58579 12.5858C8.96086 12.2107 9.46957 12 10 12H14.6667V2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  </symbol>
-
-  <symbol id="icon-star" viewBox="0 0 16 16">
+    <symbol id="icon-star" viewBox="0 0 16 16">
     <path d="M7.99999 1.33334L10.06 5.50668L14.6667 6.18001L11.3333 9.42668L12.12 14.0133L7.99999 11.8467L3.87999 14.0133L4.66666 9.42668L1.33333 6.18001L5.93999 5.50668L7.99999 1.33334Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
   
