@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuth } from "@/hooks/useAuth";
 import css from "./Header.module.css";
+import { FiUser } from "react-icons/fi";
 
 export const Header = ({ onOpenAuth }) => {
   const { user, logout } = useAuth();
@@ -99,7 +100,7 @@ export const Header = ({ onOpenAuth }) => {
               <>
                 <div className={css.userInfo}>
                   <span className={css.userIcon} aria-hidden="true">
-                    👤
+                    <FiUser size={24} />
                   </span>
                   <span className={css.userName}>
                     {user.displayName || user.email}
@@ -183,7 +184,7 @@ export const Header = ({ onOpenAuth }) => {
               <>
                 <div className={css.userInfo}>
                   <span className={css.userIcon} aria-hidden="true">
-                    👤
+                   <FiUser size={24} />
                   </span>
                   <span className={css.userName}>
                     {user.displayName || user.email}

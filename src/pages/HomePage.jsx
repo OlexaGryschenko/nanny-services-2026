@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import css from './HomePage.module.css';
+import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 
 export const HomePage = () => {
   return (
@@ -12,16 +13,18 @@ export const HomePage = () => {
           </p>
           <Link to="/nannies" className={css.ctaBtn}>
             <span>Get started</span>
-            <span className={css.arrow} aria-hidden="true">
-              &#8599;
-            </span>
+            <FiArrowUpRight
+              size={20}
+              className={css.arrow}
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
         <div className={css.media}>
           <div className={css.statCard}>
             <div className={css.checkIcon} aria-hidden="true">
-              &#10003;
+             <FiCheck size={30} strokeWidth={2.5} />
             </div>
             <div>
               <p className={css.statLabel}>Experienced nannies</p>

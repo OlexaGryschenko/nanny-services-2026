@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { loginSchema, registerSchema } from '@/schemas/authSchemas';
 import { getAuthErrorMessage } from '@/utils/getAuthErrorMessage';
 import css from './AuthModal.module.css';
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 
 const COPY = {
   login: {
@@ -124,7 +125,15 @@ export const AuthModal = ({ isOpen, onClose, mode = 'login' }) => {
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? '👁' : '🙈'}
+                {showPassword ?
+                
+              (
+    <FiEye size={20} aria-hidden="true" />
+  ) : (
+    <FiEyeOff size={20} aria-hidden="true" />
+  )
+                
+                }
               </button>
             </div>
             {errors.password && (

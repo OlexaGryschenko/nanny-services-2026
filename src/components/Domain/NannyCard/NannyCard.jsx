@@ -1,5 +1,6 @@
 import { useState } from "react";
 import css from "./NannyCard.module.css";
+import { FiMapPin, FiStar, FiHeart } from "react-icons/fi";
 
 const calculateAge = (birthday) => {
   if (!birthday) return null;
@@ -53,12 +54,19 @@ export const NannyCard = ({
           <div className={css.metaGroup}>
             <ul className={css.metaList}>
               <li className={css.metaItem}>
-                <span aria-hidden="true">📍</span>
+                <span aria-hidden="true">
+                  <FiMapPin size={16} aria-hidden="true" />
+                  </span>
                 <span>{nanny.location}</span>
               </li>
               <li className={css.metaItem}>
                 <span className={css.star} aria-hidden="true">
-                  ★
+                 <FiStar
+                  size={16}
+                  className={css.star}
+                  fill="currentColor"
+                  aria-hidden="true"
+                />
                 </span>
                 <span>Rating: {nanny.rating}</span>
               </li>
@@ -81,7 +89,11 @@ export const NannyCard = ({
               }
               aria-pressed={isFavorite}
             >
-              {isFavorite ? "♥" : "♡"}
+              <FiHeart
+                size={26}
+                fill={isFavorite ? "currentColor" : "none"}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>
@@ -137,7 +149,12 @@ export const NannyCard = ({
                         <p className={css.reviewerName}>{review.reviewer}</p>
                         <p className={css.reviewRating}>
                           <span className={css.star} aria-hidden="true">
-                            ★
+                            <FiStar
+                            size={16}
+                            className={css.star}
+                            fill="currentColor"
+                            aria-hidden="true"
+                          />
                           </span>{" "}
                           {review.rating.toFixed(1)}
                         </p>

@@ -3,6 +3,7 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { FILTER_OPTIONS } from '@/utils/filterNannies';
 import css from './Filters.module.css';
+import { FiChevronDown } from 'react-icons/fi';
 
 export const Filters = ({ value, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,12 +39,11 @@ export const Filters = ({ value, onChange }) => {
           aria-labelledby="filters-label"
         >
           <span>{selectedOption.label}</span>
-          <span
+          <FiChevronDown
+            size={20}
             className={`${css.chevron} ${isOpen ? css.chevronOpen : ''}`}
             aria-hidden="true"
-          >
-            &#9662;
-          </span>
+          />
         </button>
 
         {isOpen && (
