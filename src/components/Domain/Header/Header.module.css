@@ -265,4 +265,9 @@
     background-color: #fbfbfb;
     color: var(--accent-color, #f03f3b);
   }
+  .headerSolid .registerBtn {
+  background-color: var(--color-white);
+  color: var(--accent-color);
+}
+
 }
