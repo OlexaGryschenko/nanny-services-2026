@@ -148,8 +148,8 @@
   white-space: nowrap;
   border: none;
   border-radius: 30px;
-  background-color: var(--accent-color, #f03f3b);
-  color: #fbfbfb;
+  background-color: var(--color-white, #ffffff);
+  color: var(--accent-color, #f03f3b);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.25;
@@ -158,7 +158,8 @@
   transition: opacity 0.2s ease;
 }
 
-.registerBtn:hover {
+.registerBtn:hover,
+.registerBtn:focus-visible {
   opacity: 0.9;
 }
 
@@ -200,6 +201,8 @@
 .mobileMenu {
   display: none;
 }
+
+/* Sync with BREAKPOINTS.tablet in src/constants/breakpoints.js */
 
 @media (max-width: 1024px) {
   .headerHome {
@@ -260,13 +263,4 @@
     width: 100%;
     text-align: center;
   }
-
-  .mobileActions .registerBtn {
-    background-color: #fbfbfb;
-    color: var(--accent-color, #f03f3b);
-  }
- }
-  .headerSolid .registerBtn {
-  background-color: var(--color-white);
-  color: var(--accent-color);
 }

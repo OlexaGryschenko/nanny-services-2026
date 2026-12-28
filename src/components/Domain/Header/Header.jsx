@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useEscapeKey } from "@/hooks/useEscapeKey";
 import css from "./Header.module.css";
 import { FiUser } from "react-icons/fi";
-import { ThemeSwitcher } from '@/components/Domain/ThemeSwitcher/ThemeSwitcher';
+import { ThemeSwitcher } from "@/components/Domain/ThemeSwitcher/ThemeSwitcher";
 
 export const Header = ({ onOpenAuth }) => {
   const { user, logout } = useAuth();
@@ -13,19 +14,31 @@ export const Header = ({ onOpenAuth }) => {
 
   const isHome = pathname === "/";
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+  }, []);
+
+  useEscapeKey(closeMenu, isMenuOpen);
+
+  const burgerRef = useRef(null);
 
   useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === "Escape") closeMenu();
-    };
-    if (isMenuOpen) {
-      document.addEventListener("keydown", handleEsc);
-      document.body.style.overflow = "hidden";
-    }
+    if (!isMenuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const observer = new ResizeObserver(() => {
+      if (burgerRef.current && burgerRef.current.offsetParent === null) {
+        setIsMenuOpen(false);
+      }
+    });
+
+    observer.observe(document.documentElement);
+
     return () => {
-      document.removeEventListener("keydown", handleEsc);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      observer.disconnect();
     };
   }, [isMenuOpen]);
 
@@ -137,8 +150,8 @@ export const Header = ({ onOpenAuth }) => {
           </div>
         </div>
 
-        {/* Кнопка бургер / крестик для мобильных и планшетов */}
         <button
+          ref={burgerRef}
           type="button"
           className={`${css.burgerBtn} ${isMenuOpen ? css.burgerOpen : ""}`}
           onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -151,16 +164,10 @@ export const Header = ({ onOpenAuth }) => {
         </button>
       </div>
 
-      {/* Мобильное выпадающее меню */}
       {isMenuOpen && (
         <div className={css.mobileMenu}>
           <nav className={css.mobileNav} aria-label="Mobile navigation">
-            <NavLink
-              to="/"
-              className={getNavLinkClass}
-              onClick={closeMenu}
-              end
-            >
+            <NavLink to="/" className={getNavLinkClass} onClick={closeMenu} end>
               Home
             </NavLink>
             <NavLink
@@ -187,7 +194,7 @@ export const Header = ({ onOpenAuth }) => {
               <>
                 <div className={css.userInfo}>
                   <span className={css.userIcon} aria-hidden="true">
-                   <FiUser size={24} />
+                    <FiUser size={24} />
                   </span>
                   <span className={css.userName}>
                     {user.displayName || user.email}

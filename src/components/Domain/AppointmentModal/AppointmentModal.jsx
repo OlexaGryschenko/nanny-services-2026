@@ -34,36 +34,27 @@ const DEFAULT_VALUES = {
   comment: '',
 };
 
-export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
+const AppointmentForm = ({ nanny, onClose }) => {
   const [isTimeOpen, setIsTimeOpen] = useState(false);
   const timeRef = useRef(null);
 
- const {
-  register,
-  handleSubmit,
-  control,
-  setValue,
-  reset,
-  formState: { errors, isSubmitting },
-} = useForm({
-  resolver: yupResolver(appointmentSchema),
-  defaultValues: DEFAULT_VALUES,
-});
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(appointmentSchema),
+    defaultValues: DEFAULT_VALUES,
+  });
 
   const selectedTime = useWatch({
-  control,
-  name: 'time',
-});
+    control,
+    name: 'time',
+  });
 
   useClickOutside(timeRef, () => setIsTimeOpen(false), isTimeOpen);
-
-  const handleClose = () => {
-  setIsTimeOpen(false);
-  reset(DEFAULT_VALUES);
-  onClose();
-};
-
-  if (!nanny) return null;
 
   const handleSelectTime = (slot) => {
     setValue('time', slot, { shouldValidate: true, shouldDirty: true });
@@ -73,15 +64,11 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
   const onSubmit = (data) => {
     console.info('Appointment payload:', { nannyId: nanny.id, ...data });
     toast.success(`Appointment request sent to ${nanny.name}!`);
-    handleClose();
+    onClose();
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={handleClose}
-      ariaLabel={`Make an appointment with ${nanny.name}`}
-    >
+    <>
       <h2 className={css.title}>Make an appointment with a babysitter</h2>
       <p className={css.description}>
         Arranging a meeting with a caregiver for your child is the first step to
@@ -227,6 +214,22 @@ export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
           Send
         </button>
       </form>
+    </>
+  );
+};
+
+export const AppointmentModal = ({ isOpen, onClose, nanny }) => {
+  if (!nanny) return null;
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={`Make an appointment with ${nanny.name}`}
+    >
+      {isOpen && (
+        <AppointmentForm key={nanny.id} nanny={nanny} onClose={onClose} />
+      )}
     </Modal>
   );
 };
