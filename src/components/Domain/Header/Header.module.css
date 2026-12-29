@@ -202,8 +202,6 @@
   display: none;
 }
 
-/* Sync with BREAKPOINTS.tablet in src/constants/breakpoints.js */
-
 @media (max-width: 1024px) {
   .headerHome {
     top: 16px;

@@ -1,16 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
-export const useEscapeKey = (handler, isActive = true) => {
+export const useEscapeKey = (handler, isActive = true, capture = false) => {
+  const handlerRef = useRef(handler);
+
+  useEffect(() => {
+    handlerRef.current = handler;
+  }, [handler]);
+
   useEffect(() => {
     if (!isActive) return;
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        handler();
+        handlerRef.current(event);
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [handler, isActive]);
+    document.addEventListener('keydown', handleKeyDown, capture);
+    return () =>
+      document.removeEventListener('keydown', handleKeyDown, capture);
+  }, [isActive, capture]);
 };

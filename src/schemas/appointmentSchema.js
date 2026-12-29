@@ -1,4 +1,5 @@
 import * as yup from 'yup';
+import { TIME_SLOTS } from "@/constants/time-slots"
 
 export const appointmentSchema = yup.object({
   address: yup
@@ -16,10 +17,10 @@ export const appointmentSchema = yup.object({
     .trim()
     .required("Child's age is required"),
   time: yup
-    .string()
-    .trim()
-    .matches(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Select a valid time')
-    .required('Meeting time is required'),
+  .string()
+  .trim()
+  .required('Meeting time is required')
+  .oneOf(TIME_SLOTS, 'Please select a valid meeting time'),
   email: yup
     .string()
     .trim()

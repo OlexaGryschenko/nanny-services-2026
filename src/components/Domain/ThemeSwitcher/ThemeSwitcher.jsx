@@ -1,22 +1,12 @@
-import { useState, useEffect } from 'react';
 import  css from "./ThemeSwitcher.module.css"
-
-const THEMES = ['red', 'blue', 'green'];
-const STORAGE_KEY = 'nanny-theme';
+import { useTheme } from "@/context/ThemeContext";
 
 export const ThemeSwitcher = () => {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem(STORAGE_KEY) || 'red'
-  );
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
-  }, [theme]);
+  const { theme, setTheme, themes } = useTheme();
 
   return (
     <div className={css.wrapper}>
-      {THEMES.map((item) => (
+      {themes.map((item) => (
         <button
           key={item}
           type="button"

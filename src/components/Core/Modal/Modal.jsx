@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import css from './Modal.module.css';
 import { FiX } from 'react-icons/fi';
 
 export const Modal = ({ isOpen, onClose, children, ariaLabel = 'Modal window' }) => {
+  const startedOnBackdropRef = useRef(false);
+
   useEscapeKey(onClose, isOpen);
 
   useEffect(() => {
@@ -20,14 +22,26 @@ export const Modal = ({ isOpen, onClose, children, ariaLabel = 'Modal window' })
 
   if (!isOpen) return null;
 
+  const handleBackdropMouseDown = (event) => {
+    startedOnBackdropRef.current = event.target === event.currentTarget;
+  };
+
   const handleBackdropClick = (event) => {
-    if (event.target === event.currentTarget) {
+    const shouldClose =
+      startedOnBackdropRef.current && event.target === event.currentTarget;
+    startedOnBackdropRef.current = false;
+
+    if (shouldClose) {
       onClose();
     }
   };
 
   return createPortal(
-    <div className={css.backdrop} onClick={handleBackdropClick}>
+    <div
+      className={css.backdrop}
+      onMouseDown={handleBackdropMouseDown}
+      onClick={handleBackdropClick}
+    >
       <div
         className={css.modal}
         role="dialog"

@@ -1,28 +1,17 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import toast from 'react-hot-toast';
 import { Modal } from '@/components/Core/Modal/Modal';
 import { useClickOutside } from '@/hooks/useClickOutside';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { appointmentSchema } from '@/schemas/appointmentSchema';
 import css from './AppointmentModal.module.css';
 import { FiClock } from 'react-icons/fi';
 import { useWatch } from 'react-hook-form';
+import { TIME_SLOTS } from "@/constants/time-slots"
 
-const TIME_SLOTS = [
-  '09:00',
-  '09:30',
-  '10:00',
-  '10:30',
-  '11:00',
-  '11:30',
-  '12:00',
-  '12:30',
-  '13:00',
-  '14:00',
-  '15:00',
-  '16:00',
-];
+
 
 const DEFAULT_VALUES = {
   address: '',
@@ -54,7 +43,17 @@ const AppointmentForm = ({ nanny, onClose }) => {
     name: 'time',
   });
 
-  useClickOutside(timeRef, () => setIsTimeOpen(false), isTimeOpen);
+  const closeTimeDropdown = useCallback(() => {
+    setIsTimeOpen(false);
+  }, []);
+
+  const handleTimeEscape = useCallback((event) => {
+    event?.stopImmediatePropagation();
+    setIsTimeOpen(false);
+  }, []);
+
+  useClickOutside(timeRef, closeTimeDropdown, isTimeOpen);
+  useEscapeKey(handleTimeEscape, isTimeOpen, true);
 
   const handleSelectTime = (slot) => {
     setValue('time', slot, { shouldValidate: true, shouldDirty: true });

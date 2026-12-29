@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import toast from 'react-hot-toast';
 import {
   registerUser,
@@ -18,72 +18,129 @@ export const AuthProvider = ({ children }) => {
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
 
+  const authRequestIdRef = useRef(0);
+  const currentUidRef = useRef(null);
+  const favoriteIdsRef = useRef([]);
+  const pendingFavoritesRef = useRef(new Set());
+
+  const applyFavoriteIds = useCallback((nextIds) => {
+    const resolved =
+      typeof nextIds === 'function' ? nextIds(favoriteIdsRef.current) : nextIds;
+    favoriteIdsRef.current = resolved;
+    setFavoriteIds(resolved);
+  }, []);
+
   useEffect(() => {
+    let isActive = true;
+
     const unsubscribe = subscribeToAuthChanges(async (currentUser) => {
+      const requestId = ++authRequestIdRef.current;
+
       if (currentUser) {
+        if (currentUidRef.current !== currentUser.uid) {
+          pendingFavoritesRef.current.clear();
+          applyFavoriteIds([]);
+        }
+        currentUidRef.current = currentUser.uid;
         setUser(currentUser);
+
         try {
           const ids = await fetchFavoriteIds(currentUser.uid);
-          setFavoriteIds(ids);
+          if (!isActive || requestId !== authRequestIdRef.current) return;
+          applyFavoriteIds(ids);
         } catch {
-          setFavoriteIds([]);
-          toast.error('Failed to load favorites.');
+          if (!isActive || requestId !== authRequestIdRef.current) return;
+          applyFavoriteIds([]);
+          toast.error('Failed to load favorites.', {
+            id: 'load-favorites-error',
+          });
         }
       } else {
+        currentUidRef.current = null;
+        pendingFavoritesRef.current.clear();
         setUser(null);
-        setFavoriteIds([]);
+        applyFavoriteIds([]);
       }
-      setIsAuthLoading(false);
+
+      if (isActive && requestId === authRequestIdRef.current) {
+        setIsAuthLoading(false);
+      }
     });
 
-    return () => unsubscribe();
-  }, []);
+    return () => {
+      isActive = false;
+      authRequestIdRef.current += 1;
+      unsubscribe();
+    };
+  }, [applyFavoriteIds]);
 
   const register = useCallback(async (name, email, password) => {
     const newUser = await registerUser(name, email, password);
+    currentUidRef.current = newUser.uid;
     setUser(newUser);
     return newUser;
   }, []);
 
   const login = useCallback(async (email, password) => {
     const loggedUser = await loginUser(email, password);
+    currentUidRef.current = loggedUser.uid;
     setUser(loggedUser);
     return loggedUser;
   }, []);
 
   const logout = useCallback(async () => {
     await logoutUser();
+    authRequestIdRef.current += 1;
+    currentUidRef.current = null;
+    pendingFavoritesRef.current.clear();
     setUser(null);
-    setFavoriteIds([]);
-  }, []);
+    applyFavoriteIds([]);
+  }, [applyFavoriteIds]);
 
   const toggleFavorite = useCallback(
     async (itemId) => {
-      if (!user) return;
+      const uid = currentUidRef.current;
+      if (!uid || pendingFavoritesRef.current.has(itemId)) return;
 
-      const isCurrentlyFavorite = favoriteIds.includes(itemId);
-      const prevIds = favoriteIds;
+      const isCurrentlyFavorite = favoriteIdsRef.current.includes(itemId);
+      pendingFavoritesRef.current.add(itemId);
 
-      // Оптимістичне оновлення UI
-      setFavoriteIds((prev) =>
+      // Optimistic UI update computed from the latest state ref
+      applyFavoriteIds((prev) =>
         isCurrentlyFavorite
           ? prev.filter((id) => id !== itemId)
-          : [...prev, itemId]
+          : prev.includes(itemId)
+            ? prev
+            : [...prev, itemId]
       );
 
       try {
         if (isCurrentlyFavorite) {
-          await removeFavorite(user.uid, itemId);
+          await removeFavorite(uid, itemId);
         } else {
-          await addFavorite(user.uid, itemId);
+          await addFavorite(uid, itemId);
         }
       } catch {
-        // Відкат стану при помилці мережі
-        setFavoriteIds(prevIds);
-        toast.error('Failed to update favorites. Please try again.');
+        // Roll back only this item if the same user is still signed in
+        if (currentUidRef.current === uid) {
+          applyFavoriteIds((prev) =>
+            isCurrentlyFavorite
+              ? prev.includes(itemId)
+                ? prev
+                : [...prev, itemId]
+              : prev.filter((id) => id !== itemId)
+          );
+          toast.error('Failed to update favorites. Please try again.', {
+            id: 'update-favorites-error',
+          });
+        }
+      } finally {
+        if (currentUidRef.current === uid) {
+          pendingFavoritesRef.current.delete(itemId);
+        }
       }
     },
-    [user, favoriteIds]
+    [applyFavoriteIds]
   );
 
   return (
