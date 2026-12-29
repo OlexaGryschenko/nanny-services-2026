@@ -4,9 +4,13 @@ import { Toaster } from 'react-hot-toast';
 import { PrivateRoute } from '@/components/Core/PrivateRoute';
 import { Header } from '@/components/Domain/Header/Header';
 import { AuthModal } from '@/components/Domain/AuthModal/AuthModal';
-import { HomePage } from '@/pages/HomePage';
-import { NanniesPage } from '@/pages/NanniesPage';
-import { FavoritesPage } from '@/pages/FavoritesPage';
+import { lazy, Suspense } from 'react';
+
+
+const HomePage = lazy(() => import('@/pages/HomePage/HomePage'));
+const NanniesPage = lazy(() => import('@/pages/NanniesPage/NanniesPage'));
+const FavoritesPage = lazy(() => import('@/pages/FavoritesPage/FavoritesPage'));
+
 
 export const App = () => {
   const [authModal, setAuthModal] = useState({
@@ -27,6 +31,7 @@ export const App = () => {
       <Header onOpenAuth={handleOpenAuth} />
 
       <main>
+        <Suspense fallback={<div>Loading...</div>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/nannies" element={<NanniesPage />} />
@@ -40,6 +45,7 @@ export const App = () => {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
 
       <AuthModal

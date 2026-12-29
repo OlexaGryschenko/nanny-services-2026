@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { NanniesCatalog } from '@/components/Domain/NanniesCatalog/NanniesCatalog';
 
-export const NanniesPage = () => {
+export  const NanniesPage = () => {
   const { user, favoriteIds, toggleFavorite } = useAuth();
 
   const handleToggleFavorite = useCallback(
@@ -29,3 +29,5 @@ export const NanniesPage = () => {
     />
   );
 };
+
+export default NanniesPage;
