@@ -1,10 +1,10 @@
-import { createContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { ThemeContext } from './ThemeContext';
 
 const THEMES = ["red", "blue", "green"];
 const DEFAULT_THEME = "red";
 const STORAGE_KEY = "app-theme";
 
-const ThemeContext = createContext(null);
 
 const getInitialTheme = () => {
   try {

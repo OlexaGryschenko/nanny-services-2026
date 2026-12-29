@@ -1,5 +1,5 @@
-import  css from "./ThemeSwitcher.module.css"
-import { useTheme } from "@/context/ThemeContext";
+import css from "./ThemeSwitcher.module.css";
+import { useTheme } from "@/hooks/useTheme";
 
 export const ThemeSwitcher = () => {
   const { theme, setTheme, themes } = useTheme();
@@ -11,7 +11,7 @@ export const ThemeSwitcher = () => {
           key={item}
           type="button"
           className={`${css.dot} ${css[item]} ${
-            theme === item ? css.dotActive : ''
+            theme === item ? css.dotActive : ""
           }`}
           onClick={() => setTheme(item)}
           aria-label={`Switch to ${item} theme`}
