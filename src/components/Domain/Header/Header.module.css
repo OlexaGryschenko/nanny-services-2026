@@ -140,7 +140,7 @@
 .loginBtn:hover,
 .logoutBtn:hover {
   background-color: #fbfbfb;
-  color: var(--accent-color, #f03f3b);
+  color: var(--accent-text, #f03f3b);
 }
 
 .registerBtn {
@@ -149,7 +149,7 @@
   border: none;
   border-radius: 30px;
   background-color: var(--color-white, #ffffff);
-  color: var(--accent-color, #f03f3b);
+  color: var(--accent-text, #f03f3b);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.25;

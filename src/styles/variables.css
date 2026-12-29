@@ -14,15 +14,20 @@
 
   /* Тема за замовчуванням: red */
   --accent-color: #f03f3b;
+  --accent-text: #d32f2f; 
   --accent-soft: rgba(240, 63, 59, 0.2);
 }
 
 [data-theme='blue'] {
   --accent-color: #0957c3;
   --accent-soft: rgba(9, 87, 195, 0.2);
+   --accent-text: var(--accent-color);
+
 }
 
 [data-theme='green'] {
   --accent-color: #103931;
   --accent-soft: rgba(16, 57, 49, 0.2);
+   --accent-text: var(--accent-color);
+
 }
