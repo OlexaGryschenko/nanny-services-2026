@@ -51,9 +51,10 @@ export const Filters = ({ value, onChange }) => {
             {FILTER_OPTIONS.map((option) => {
               const isSelected = option.value === value;
               return (
-                <li key={option.value} role="option" aria-selected={isSelected}>
+                <li key={option.value} role="none" aria-selected={isSelected}>
                   <button
                     type="button"
+                    role="option"
                     className={`${css.option} ${isSelected ? css.optionActive : ''}`}
                     onClick={() => handleSelect(option.value)}
                   >
